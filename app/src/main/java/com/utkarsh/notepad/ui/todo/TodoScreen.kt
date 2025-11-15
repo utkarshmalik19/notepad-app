@@ -11,7 +11,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.utkarsh.notepad.viewmodel.TodoViewModel
 import com.utkarsh.notepad.model.Todo
@@ -26,7 +28,7 @@ fun TodoScreen(viewModel: TodoViewModel = viewModel()) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Todo List") }
+                title = { Text("Todo List", fontWeight = FontWeight.Bold) }
             )
         },
         floatingActionButton = {
@@ -76,7 +78,7 @@ fun TodoItem(todo: Todo, onToggle: () -> Unit, onDelete: () -> Unit) {
             .fillMaxWidth(),
         elevation = CardDefaults.cardElevation(4.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFF64DD17) // tile background
+            containerColor = Color(0xFF424242) // tile background
         )
     ) {
 
@@ -99,8 +101,10 @@ fun TodoItem(todo: Todo, onToggle: () -> Unit, onDelete: () -> Unit) {
             ) {
                 Text(
                     text = todo.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = Color.White // title color
+                    fontSize = 18.sp,
+                    color = Color.White,
+                    lineHeight = 22.sp,
+                    letterSpacing = (-0.2).sp
                 )
                 if (todo.description.isNotBlank()) {
                     Text(
